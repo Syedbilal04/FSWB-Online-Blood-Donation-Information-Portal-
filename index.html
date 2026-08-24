@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodBridge — Online Blood Donation Information Portal</title>
+  <meta name="description" content="BloodBridge is an Internet-based portal providing blood donation information, eligibility details, and donor-related resources in one unified platform." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== ANIMATED BG ===== -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar__logo">
+        <span class="navbar__logo-icon">🩸</span>
+        BloodBridge
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#blood-types">Blood Types</a></li>
+        <li><a href="cart.html" class="navbar__cart-badge">🛒 Cart <span class="cart-count" data-count="0">0</span></a></li>
+        <li><a href="products.html" class="navbar__cta">Shop Now</a></li>
+      </ul>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-image">
+      <img src="hero-bg.jpg" alt="" aria-hidden="true" />
+    </div>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Saving Lives, One Drop at a Time
+        </div>
+
+        <h1 class="hero__title">Online Blood Donation Information Portal</h1>
+
+        <p class="hero__subtitle">
+          Your centralized hub for blood donation information, eligibility guidelines,
+          donor registration, and life-saving resources — all in one accessible platform.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#cta" class="btn btn--primary">
+            ❤️ Become a Donor
+          </a>
+          <a href="#about" class="btn btn--outline">
+            Learn More →
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__card">
+          <div class="hero__card-inner">
+            <div class="hero__card-header">
+              <div class="hero__card-icon">💉</div>
+              <div>
+                <div class="hero__card-title">Live Dashboard</div>
+                <div class="hero__card-subtitle">Real-time donation stats</div>
+              </div>
+            </div>
+
+            <div class="hero__stats">
+              <div class="hero__stat">
+                <span class="hero__stat-number count-up" data-target="12847">0</span>
+                <span class="hero__stat-label">Donors</span>
+              </div>
+              <div class="hero__stat">
+                <span class="hero__stat-number count-up" data-target="8520">0</span>
+                <span class="hero__stat-label">Units Saved</span>
+              </div>
+              <div class="hero__stat">
+                <span class="hero__stat-number count-up" data-target="342">0</span>
+                <span class="hero__stat-label">Centers</span>
+              </div>
+            </div>
+
+            <div class="hero__blood-types">
+              <span class="blood-type-chip">A+</span>
+              <span class="blood-type-chip">A−</span>
+              <span class="blood-type-chip">B+</span>
+              <span class="blood-type-chip">B−</span>
+              <span class="blood-type-chip">AB+</span>
+              <span class="blood-type-chip">AB−</span>
+              <span class="blood-type-chip">O+</span>
+              <span class="blood-type-chip">O−</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">✦ Why BloodBridge</span>
+        <h2 class="section-header__title">Bridging the Gap in Blood Donation Information</h2>
+        <p class="section-header__desc">
+          Blood donation information is often scattered across multiple channels.
+          Our portal centralizes everything donors and recipients need.
+        </p>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__card reveal">
+          <div class="about__card-icon about__card-icon--red">🌐</div>
+          <h3>Centralized Information</h3>
+          <p>
+            No more searching through multiple websites. Get comprehensive donation
+            details, blood bank locations, and eligibility criteria all in one portal.
+          </p>
+        </div>
+
+        <div class="about__card reveal">
+          <div class="about__card-icon about__card-icon--teal">🔍</div>
+          <h3>Eligibility Checker</h3>
+          <p>
+            Instantly verify if you're eligible to donate based on age, weight,
+            health conditions, and recent travel history with our smart screening tool.
+          </p>
+        </div>
+
+        <div class="about__card reveal">
+          <div class="about__card-icon about__card-icon--gold">📚</div>
+          <h3>Donor Resources</h3>
+          <p>
+            Access educational materials, pre-donation tips, post-donation care guides,
+            and community stories to feel prepared and confident.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ELIGIBILITY ===== -->
+  <section class="eligibility" id="eligibility">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">✦ Eligibility</span>
+        <h2 class="section-header__title">Am I Eligible to Donate?</h2>
+        <p class="section-header__desc">
+          Check the basic requirements and temporary deferrals before scheduling your donation.
+        </p>
+      </div>
+
+      <div class="eligibility__wrapper">
+        <div class="eligibility__panel reveal">
+          <div class="eligibility__panel-title">
+            <span class="icon icon--green">✅</span>
+            <span>Basic Requirements</span>
+          </div>
+          <div class="eligibility__list">
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">🎂</span>
+              <span class="eligibility__item-text">You are between <strong>18–65 years</strong> of age</span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">⚖️</span>
+              <span class="eligibility__item-text">Your body weight is at least <strong>50 kg (110 lbs)</strong></span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">💓</span>
+              <span class="eligibility__item-text">Hemoglobin level is <strong>12.5 g/dL or above</strong></span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">🩺</span>
+              <span class="eligibility__item-text">You are in <strong>good general health</strong> on the day of donation</span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">📅</span>
+              <span class="eligibility__item-text">At least <strong>56 days</strong> since your last whole blood donation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="eligibility__panel reveal">
+          <div class="eligibility__panel-title">
+            <span class="icon icon--amber">⚠️</span>
+            <span>Temporary Deferrals</span>
+          </div>
+          <div class="eligibility__list">
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">🤒</span>
+              <span class="eligibility__item-text">Cold, flu, or fever — wait until <strong>symptoms resolve</strong></span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">💊</span>
+              <span class="eligibility__item-text">Recent antibiotics — wait <strong>24–48 hours</strong> after last dose</span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">🦷</span>
+              <span class="eligibility__item-text">Dental surgery — wait at least <strong>72 hours</strong></span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">✈️</span>
+              <span class="eligibility__item-text">Travel to malaria-endemic areas — wait <strong>3 months</strong></span>
+            </div>
+            <div class="eligibility__item">
+              <span class="eligibility__item-icon">🤰</span>
+              <span class="eligibility__item-text">Pregnancy/breastfeeding — defer until <strong>6 months postpartum</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">✦ How It Works</span>
+        <h2 class="section-header__title">The Donation Process</h2>
+        <p class="section-header__desc">
+          From registration to recovery — here's what to expect during your blood donation journey.
+        </p>
+      </div>
+
+      <div class="process__timeline">
+        <div class="process__step reveal">
+          <div class="process__step-number">1</div>
+          <h3 class="process__step-title">Register</h3>
+          <p class="process__step-desc">Fill out the online registration form with your personal and medical details.</p>
+        </div>
+
+        <div class="process__step reveal">
+          <div class="process__step-number">2</div>
+          <h3 class="process__step-title">Screening</h3>
+          <p class="process__step-desc">A quick health check including hemoglobin test, blood pressure, and pulse.</p>
+        </div>
+
+        <div class="process__step reveal">
+          <div class="process__step-number">3</div>
+          <h3 class="process__step-title">Donate</h3>
+          <p class="process__step-desc">The actual donation takes only 8–10 minutes. One unit (~450ml) is collected.</p>
+        </div>
+
+        <div class="process__step reveal">
+          <div class="process__step-number">4</div>
+          <h3 class="process__step-title">Recover</h3>
+          <p class="process__step-desc">Rest for 10–15 minutes, enjoy refreshments, and receive your donor card.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOOD TYPES ===== -->
+  <section class="blood-types" id="blood-types">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">✦ Blood Groups</span>
+        <h2 class="section-header__title">Know Your Blood Type</h2>
+        <p class="section-header__desc">
+          Understanding blood type compatibility is crucial for safe transfusions and donations.
+        </p>
+      </div>
+
+      <div class="blood-types__grid">
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">A+</div>
+          <div class="blood-types__label">Type A Positive</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> A+, AB+<br />
+            <strong>Can receive:</strong> A+, A−, O+, O−
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">B+</div>
+          <div class="blood-types__label">Type B Positive</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> B+, AB+<br />
+            <strong>Can receive:</strong> B+, B−, O+, O−
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">AB+</div>
+          <div class="blood-types__label">Universal Recipient</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> AB+ only<br />
+            <strong>Can receive:</strong> All types
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">O−</div>
+          <div class="blood-types__label">Universal Donor</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> All types<br />
+            <strong>Can receive:</strong> O− only
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">A−</div>
+          <div class="blood-types__label">Type A Negative</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> A+, A−, AB+, AB−<br />
+            <strong>Can receive:</strong> A−, O−
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">B−</div>
+          <div class="blood-types__label">Type B Negative</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> B+, B−, AB+, AB−<br />
+            <strong>Can receive:</strong> B−, O−
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">AB−</div>
+          <div class="blood-types__label">Type AB Negative</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> AB+, AB−<br />
+            <strong>Can receive:</strong> A−, B−, AB−, O−
+          </div>
+        </div>
+
+        <div class="blood-types__item reveal">
+          <div class="blood-types__name">O+</div>
+          <div class="blood-types__label">Type O Positive</div>
+          <div class="blood-types__compat">
+            <strong>Can give to:</strong> A+, B+, AB+, O+<br />
+            <strong>Can receive:</strong> O+, O−
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner" id="cta">
+    <div class="container">
+      <div class="cta-banner__inner reveal">
+        <h2 class="cta-banner__title">Every Drop Counts. Be Someone's Hero Today.</h2>
+        <p class="cta-banner__desc">
+          A single blood donation can save up to 3 lives. Join thousands of donors making
+          a difference through our portal.
+        </p>
+        <div class="cta-banner__actions">
+          <a href="#" class="btn btn--primary">❤️ Register as a Donor</a>
+          <a href="#" class="btn btn--outline">📍 Find a Center Near You</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">✦ FAQ</span>
+        <h2 class="section-header__title">Frequently Asked Questions</h2>
+        <p class="section-header__desc">
+          Got questions about blood donation? We've got answers.
+        </p>
+      </div>
+
+      <div class="faq__list">
+        <div class="faq__item reveal">
+          <button class="faq__question" id="faq-q1">
+            <span>How long does a blood donation take?</span>
+            <span class="faq__question-icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>
+              The entire process takes about 45 minutes to 1 hour. The actual blood draw
+              only takes 8–10 minutes. The rest is registration, screening, and a brief
+              recovery period with refreshments.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__question" id="faq-q2">
+            <span>Is donating blood safe?</span>
+            <span class="faq__question-icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>
+              Absolutely. All equipment is sterile, single-use, and disposed after each
+              donation. There is no risk of contracting any disease from donating blood.
+              Professional staff ensure your comfort and safety throughout.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__question" id="faq-q3">
+            <span>How often can I donate blood?</span>
+            <span class="faq__question-icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>
+              You can donate whole blood every 56 days (about 8 weeks). Platelet donors
+              can give every 7 days, up to 24 times a year. Plasma donation is allowed
+              every 28 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__question" id="faq-q4">
+            <span>What should I do before donating?</span>
+            <span class="faq__question-icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>
+              Eat a healthy meal and drink plenty of water before your appointment. Avoid
+              fatty foods. Get a good night's sleep. Wear comfortable clothing with
+              sleeves that can be rolled up.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__item reveal">
+          <button class="faq__question" id="faq-q5">
+            <span>Can I donate if I have a tattoo?</span>
+            <span class="faq__question-icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>
+              In most regions, you can donate 3–12 months after getting a tattoo, provided
+              it was done at a licensed facility with sterile equipment. Check with your
+              local blood bank for specific guidelines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#" class="navbar__logo">
+            <span class="navbar__logo-icon">🩸</span>
+            BloodBridge
+          </a>
+          <p class="footer__brand-desc">
+            An Internet-based portal for displaying donation information, eligibility details,
+            and donor-related resources — all in one place.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Resources</h4>
+          <ul>
+            <li><a href="#">Donor Guide</a></li>
+            <li><a href="#">Health Tips</a></li>
+            <li><a href="#">Blood Facts</a></li>
+            <li><a href="#">Community</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Contact</h4>
+          <ul>
+            <li><a href="#">📧 info@bloodbridge.org</a></li>
+            <li><a href="#">📞 +1 (800) 555-BLOOD</a></li>
+            <li><a href="#">📍 Health Center, Main St.</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2025 BloodBridge Portal. All rights reserved.</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

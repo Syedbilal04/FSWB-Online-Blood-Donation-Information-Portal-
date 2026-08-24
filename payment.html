@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — BloodBridge</title>
+  <meta name="description" content="Complete your purchase securely at BloodBridge." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>" />
+</head>
+<body>
+
+  <!-- BG Blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">🩸</span>
+        BloodBridge
+      </a>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="cart.html" class="navbar__cart-badge">🛒 Cart <span class="cart-count" data-count="0">0</span></a></li>
+        <li><a href="products.html" class="navbar__cta">Shop Now</a></li>
+      </ul>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Checkout</h1>
+      <div class="page-header__breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="cart.html">Cart</a>
+        <span>/</span>
+        <span>Payment</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PAYMENT SECTION ===== -->
+  <section class="payment-section">
+    <div class="container">
+      <div class="payment-layout">
+
+        <!-- ===== PAYMENT FORM ===== -->
+        <form class="payment-form" id="paymentForm" novalidate>
+
+          <!-- Shipping Information -->
+          <div class="payment-form__section">
+            <h2 class="payment-form__section-title">
+              <span class="icon icon--teal">📦</span>
+              Shipping Information
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required />
+                <span class="error-msg" id="firstNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+                <span class="error-msg" id="lastNameError"></span>
+              </div>
+            </div>
+
+            <div class="form-row--single form-row">
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row--single form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" required />
+                <span class="error-msg" id="phoneError"></span>
+              </div>
+            </div>
+
+            <div class="form-row--single form-row">
+              <div class="form-group">
+                <label for="address">Street Address <span class="required">*</span></label>
+                <input type="text" id="address" name="address" placeholder="123 Main Street, Apt 4B" required />
+                <span class="error-msg" id="addressError"></span>
+              </div>
+            </div>
+
+            <div class="form-row--triple form-row">
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" placeholder="New York" required />
+                <span class="error-msg" id="cityError"></span>
+              </div>
+              <div class="form-group">
+                <label for="state">State <span class="required">*</span></label>
+                <select id="state" name="state" required>
+                  <option value="">Select State</option>
+                  <option value="AL">Alabama</option>
+                  <option value="AK">Alaska</option>
+                  <option value="AZ">Arizona</option>
+                  <option value="CA">California</option>
+                  <option value="CO">Colorado</option>
+                  <option value="CT">Connecticut</option>
+                  <option value="FL">Florida</option>
+                  <option value="GA">Georgia</option>
+                  <option value="IL">Illinois</option>
+                  <option value="NY">New York</option>
+                  <option value="TX">Texas</option>
+                  <option value="WA">Washington</option>
+                </select>
+                <span class="error-msg" id="stateError"></span>
+              </div>
+              <div class="form-group">
+                <label for="zip">ZIP Code <span class="required">*</span></label>
+                <input type="text" id="zip" name="zip" placeholder="10001" required />
+                <span class="error-msg" id="zipError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="payment-form__section">
+            <h2 class="payment-form__section-title">
+              <span class="icon icon--red">💳</span>
+              Payment Method
+            </h2>
+
+            <div class="payment-methods">
+              <div class="payment-method active" data-method="card" onclick="selectMethod(this)">
+                <div class="payment-method__icon">💳</div>
+                <div class="payment-method__label">Credit Card</div>
+              </div>
+              <div class="payment-method" data-method="paypal" onclick="selectMethod(this)">
+                <div class="payment-method__icon">🅿️</div>
+                <div class="payment-method__label">PayPal</div>
+              </div>
+              <div class="payment-method" data-method="upi" onclick="selectMethod(this)">
+                <div class="payment-method__icon">📱</div>
+                <div class="payment-method__label">UPI</div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div id="cardFields">
+              <div class="form-row--single form-row">
+                <div class="form-group">
+                  <label for="cardName">Name on Card <span class="required">*</span></label>
+                  <input type="text" id="cardName" name="cardName" placeholder="JOHN DOE" required />
+                  <span class="error-msg" id="cardNameError"></span>
+                </div>
+              </div>
+
+              <div class="form-row--single form-row">
+                <div class="form-group">
+                  <label for="cardNumber">Card Number <span class="required">*</span></label>
+                  <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+                  <span class="error-msg" id="cardNumberError"></span>
+                </div>
+              </div>
+
+              <div class="form-row--triple form-row">
+                <div class="form-group">
+                  <label for="expMonth">Exp Month <span class="required">*</span></label>
+                  <select id="expMonth" name="expMonth" required>
+                    <option value="">MM</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
+                  <span class="error-msg" id="expMonthError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="expYear">Exp Year <span class="required">*</span></label>
+                  <select id="expYear" name="expYear" required>
+                    <option value="">YY</option>
+                    <option value="25">2025</option>
+                    <option value="26">2026</option>
+                    <option value="27">2027</option>
+                    <option value="28">2028</option>
+                    <option value="29">2029</option>
+                    <option value="30">2030</option>
+                  </select>
+                  <span class="error-msg" id="expYearError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cvv">CVV <span class="required">*</span></label>
+                  <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required />
+                  <span class="error-msg" id="cvvError"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center; padding:1rem;" id="submitBtn">
+            🔒 Pay Now
+          </button>
+        </form>
+
+        <!-- ===== ORDER SUMMARY SIDEBAR ===== -->
+        <div class="order-summary">
+          <h3 class="order-summary__title">Order Summary</h3>
+          <div class="order-summary__items" id="orderItems">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="cart-summary__row" id="summarySubtotal">
+            <span>Subtotal</span>
+            <span>$0.00</span>
+          </div>
+          <div class="cart-summary__row" id="summaryShipping">
+            <span>Shipping</span>
+            <span>$0.00</span>
+          </div>
+          <div class="cart-summary__row" id="summaryTax">
+            <span>Tax (8%)</span>
+            <span>$0.00</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total" id="summaryTotal">
+            <span>Total</span>
+            <span>$0.00</span>
+          </div>
+
+          <a href="cart.html" class="btn btn--outline" style="width:100%; margin-top:1.5rem; text-align:center; justify-content:center;">
+            ← Edit Cart
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="payment-success-overlay" id="successOverlay">
+    <div class="payment-success">
+      <div class="payment-success__icon">✓</div>
+      <h2 class="payment-success__title">Payment Successful!</h2>
+      <p class="payment-success__desc">
+        Thank you for your purchase. Your order has been confirmed and will be shipped shortly.
+      </p>
+      <div class="payment-success__order-id" id="orderId">
+        Order #BB-000000
+      </div>
+      <a href="index.html" class="btn btn--primary" onclick="Cart.clear()">
+        Return to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© 2025 BloodBridge Portal. All rights reserved.</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📸</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    // ===== RENDER ORDER SUMMARY =====
+    function renderOrderSummary() {
+      const items = Cart.getItems();
+      const orderItemsEl = document.getElementById('orderItems');
+
+      if (items.length === 0) {
+        orderItemsEl.innerHTML = '<p style="color:var(--clr-text-dim); text-align:center; padding:1rem;">No items in cart</p>';
+        return;
+      }
+
+      orderItemsEl.innerHTML = items.map(item => `
+        <div class="order-item">
+          <div class="order-item__icon">${item.emoji}</div>
+          <div class="order-item__info">
+            <div class="order-item__name">${item.name}</div>
+            <div class="order-item__qty">Qty: ${item.qty}</div>
+          </div>
+          <div class="order-item__price">$${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+      `).join('');
+
+      const subtotal = Cart.getSubtotal();
+      const shipping = subtotal > 50 ? 0 : 5.99;
+      const tax = subtotal * 0.08;
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('summarySubtotal').innerHTML =
+        `<span>Subtotal</span><span>$${subtotal.toFixed(2)}</span>`;
+      document.getElementById('summaryShipping').innerHTML =
+        `<span>Shipping</span><span>${shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)}</span>`;
+      document.getElementById('summaryTax').innerHTML =
+        `<span>Tax (8%)</span><span>$${tax.toFixed(2)}</span>`;
+      document.getElementById('summaryTotal').innerHTML =
+        `<span>Total</span><span>$${total.toFixed(2)}</span>`;
+
+      // Update submit button text with total
+      document.getElementById('submitBtn').innerHTML = `🔒 Pay $${total.toFixed(2)}`;
+    }
+
+    // ===== PAYMENT METHOD SELECTION =====
+    function selectMethod(el) {
+      document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+      el.classList.add('active');
+
+      const method = el.dataset.method;
+      const cardFields = document.getElementById('cardFields');
+      cardFields.style.display = method === 'card' ? 'block' : 'none';
+    }
+
+    // ===== CARD NUMBER FORMATTING =====
+    const cardInput = document.getElementById('cardNumber');
+    cardInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+      e.target.value = value.substring(0, 19);
+    });
+
+    // CVV - numbers only
+    document.getElementById('cvv').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    // ZIP - numbers only
+    document.getElementById('zip').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 5);
+    });
+
+    // ===== FORM VALIDATION =====
+    const validators = {
+      firstName: {
+        validate: v => v.trim().length >= 2,
+        message: 'First name must be at least 2 characters',
+      },
+      lastName: {
+        validate: v => v.trim().length >= 2,
+        message: 'Last name must be at least 2 characters',
+      },
+      email: {
+        validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        message: 'Please enter a valid email address',
+      },
+      phone: {
+        validate: v => /[\d\s\-\+\(\)]{7,}/.test(v),
+        message: 'Please enter a valid phone number',
+      },
+      address: {
+        validate: v => v.trim().length >= 5,
+        message: 'Please enter your full street address',
+      },
+      city: {
+        validate: v => v.trim().length >= 2,
+        message: 'Please enter your city',
+      },
+      state: {
+        validate: v => v !== '',
+        message: 'Please select your state',
+      },
+      zip: {
+        validate: v => /^\d{5}$/.test(v),
+        message: 'ZIP must be 5 digits',
+      },
+      cardName: {
+        validate: v => v.trim().length >= 3,
+        message: 'Enter name as shown on card',
+      },
+      cardNumber: {
+        validate: v => /^\d{4}\s\d{4}\s\d{4}\s\d{4}$/.test(v),
+        message: 'Enter a valid 16-digit card number',
+      },
+      expMonth: {
+        validate: v => v !== '',
+        message: 'Select month',
+      },
+      expYear: {
+        validate: v => v !== '',
+        message: 'Select year',
+      },
+      cvv: {
+        validate: v => /^\d{3,4}$/.test(v),
+        message: 'CVV must be 3 or 4 digits',
+      },
+    };
+
+    // Real-time validation on blur
+    Object.keys(validators).forEach(fieldId => {
+      const field = document.getElementById(fieldId);
+      if (!field) return;
+
+      field.addEventListener('blur', () => validateField(fieldId));
+      field.addEventListener('input', () => {
+        // Clear error on typing
+        field.classList.remove('error');
+        const errorEl = document.getElementById(fieldId + 'Error');
+        if (errorEl) errorEl.textContent = '';
+      });
+    });
+
+    function validateField(fieldId) {
+      const field = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      const validator = validators[fieldId];
+
+      if (!field || !validator) return true;
+
+      // Skip card fields if not using card payment
+      const activeMethod = document.querySelector('.payment-method.active');
+      if (activeMethod && activeMethod.dataset.method !== 'card') {
+        if (['cardName', 'cardNumber', 'expMonth', 'expYear', 'cvv'].includes(fieldId)) {
+          return true;
+        }
+      }
+
+      const value = field.value;
+      const isValid = validator.validate(value);
+
+      field.classList.remove('error', 'valid');
+
+      if (!isValid && value.length > 0) {
+        field.classList.add('error');
+        if (errorEl) errorEl.textContent = validator.message;
+        return false;
+      } else if (isValid) {
+        field.classList.add('valid');
+        if (errorEl) errorEl.textContent = '';
+        return true;
+      }
+
+      return isValid || value.length === 0;
+    }
+
+    function validateAll() {
+      let allValid = true;
+      const activeMethod = document.querySelector('.payment-method.active');
+      const isCard = activeMethod && activeMethod.dataset.method === 'card';
+
+      const fieldsToValidate = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'zip'];
+
+      if (isCard) {
+        fieldsToValidate.push('cardName', 'cardNumber', 'expMonth', 'expYear', 'cvv');
+      }
+
+      fieldsToValidate.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        const validator = validators[fieldId];
+
+        if (!field || !validator) return;
+
+        const value = field.value;
+        const isValid = validator.validate(value);
+
+        field.classList.remove('error', 'valid');
+        const errorEl = document.getElementById(fieldId + 'Error');
+
+        if (!isValid) {
+          field.classList.add('error');
+          if (errorEl) errorEl.textContent = value.length === 0 ? 'This field is required' : validator.message;
+          allValid = false;
+        } else {
+          field.classList.add('valid');
+          if (errorEl) errorEl.textContent = '';
+        }
+      });
+
+      // Scroll to first error
+      if (!allValid) {
+        const firstError = document.querySelector('.form-group input.error, .form-group select.error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstError.focus();
+        }
+      }
+
+      return allValid;
+    }
+
+    // ===== FORM SUBMIT =====
+    document.getElementById('paymentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (Cart.getItems().length === 0) {
+        Cart.showToast('Your cart is empty!');
+        return;
+      }
+
+      if (!validateAll()) return;
+
+      // Simulate processing
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Processing...';
+      btn.style.opacity = '0.7';
+
+      setTimeout(() => {
+        // Generate order ID
+        const orderId = 'BB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        document.getElementById('orderId').textContent = `Order #${orderId}`;
+
+        // Show success modal
+        document.getElementById('successOverlay').classList.add('active');
+
+        // Clear cart
+        Cart.clear();
+
+        // Reset button
+        btn.disabled = false;
+        btn.innerHTML = '🔒 Pay Now';
+        btn.style.opacity = '1';
+      }, 2000);
+    });
+
+    // ===== NAV =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Init
+    renderOrderSummary();
+  </script>
+</body>
+</html>
